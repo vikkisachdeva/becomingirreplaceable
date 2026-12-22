@@ -209,17 +209,15 @@
     <h2>Be first to read it</h2>
     <p>The 2nd edition launches in 2027 in paperback and ebook. Leave your email and you'll hear first about the launch date, a free early chapter and launch-week offers.</p>
     <p class="thanks" id="thanks" hidden>Thank you — you're on the list. Watch your inbox for the launch.</p>
-    <form class="signup" action="https://formsubmit.co/aa77f2f0878424b8f0142018714972ad" method="POST">
-      <input type="hidden" name="_subject" value="New sign-up: Become Irreplaceable 2nd edition">
-      <input type="hidden" name="_next" value="https://www.becomingirreplaceable.com/?subscribed=1#notify">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <form class="signup" id="signup" action="https://docs.google.com/forms/d/e/1FAIpQLSe1Ja42y2SjJWoTN-pYd9OXJNnsJhVW4GWb-yeiZPDQuXJi2w/formResponse" method="POST" target="gf-sink">
+      <input type="text" id="hp" style="display:none" tabindex="-1" autocomplete="off">
       <label class="sr" for="name">Your name</label>
-      <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name">
+      <input id="name" name="entry.1229171477" type="text" placeholder="Your name" autocomplete="name">
       <label class="sr" for="email">Your email</label>
-      <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+      <input id="email" name="entry.1075621494" type="email" placeholder="you@example.com" required autocomplete="email">
       <button class="btn btn-primary" type="submit">Notify me</button>
     </form>
+    <iframe name="gf-sink" title="" style="display:none" aria-hidden="true"></iframe>
     <p class="small">No spam. One email at launch, and a few before it.</p>
     <p style="margin-top:28px;margin-bottom:14px">Or follow along:</p>
     <div class="cta-row">
@@ -231,10 +229,16 @@
 
 <footer>© 2026 Vikas Sachdeva · Become Irreplaceable</footer>
 <script>
-  if (new URLSearchParams(location.search).has('subscribed')) {
-    document.getElementById('thanks').hidden = false;
-    document.querySelector('.signup').hidden = true;
-  }
+  // Sends sign-ups to the Google Form (responses collect in a Google Sheet).
+  const f = document.getElementById('signup');
+  f.addEventListener('submit', function (e) {
+    if (document.getElementById('hp').value) { e.preventDefault(); return; }   // bot trap
+    // The form posts into a hidden frame; then we show the thank-you message.
+    setTimeout(function () {
+      document.getElementById('thanks').hidden = false;
+      f.hidden = true;
+    }, 400);
+  });
 </script>
 
 </body>
